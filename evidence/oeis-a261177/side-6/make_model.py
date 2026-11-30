@@ -16,6 +16,8 @@ def build_model(side: int, target: int):
     radii = [x*x + y*y for x, y in points]
     groups = {d: range(d, size + 1, d) for d in range(1, size//2 + 1)}
     totient = {d: sum(gcd(i, d) == 1 for i in range(1, d + 1)) for d in groups}
+    anchor = next((a for a in reversed(labels)
+                   if all(a == b or not same_gcd_profile(a, b, labels) for b in labels)), None)
     weights = {a: sum(totient[d] * len(group) for d, group in groups.items()
                       if a in group) for a in labels}
     parity = {d: (len(group) * (side-1)) % 2 for d, group in groups.items()}
@@ -51,7 +53,7 @@ def build_model(side: int, target: int):
         for p, (x, y) in enumerate(points):
             gap = alpha[a] + beta[radii[p]] - weights[a]*radii[p]
             assert gap >= 0
-            if gap <= budget and (a != size or 0 <= x <= y):
+            if gap <= budget and (a != anchor or 0 <= x <= y):
                 var = variable(('board', a, p))
                 placement[a, p] = var
                 deficit.append((gap, var))

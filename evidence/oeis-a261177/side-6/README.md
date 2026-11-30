@@ -26,7 +26,7 @@ veripb regenerated.opb regenerated.pbp
 
 The solver was built without SoPlex at commit `d4edbf7908a9bb951fd181940919e0f3ac7ab1ee`. The checker was built at `fec3e4c9f58e551642c2d9fa26ed915837064be7`. The folder `independent/` contains a separate OR-Tools CP-SAT 9.15.6755 formulation, serialized models, and solver receipts for both thresholds. It represents squares by linear supporting inequalities. The certified OPB model represents each possible integer coordinate sum explicitly. [RoundingSat](https://gitlab.com/MIAOresearch/software/roundingsat/-/tree/d4edbf7908a9bb951fd181940919e0f3ac7ab1ee) · [VeriPB](https://gitlab.com/MIAOresearch/software/VeriPB/-/tree/fec3e4c9f58e551642c2d9fa26ed915837064be7)
 
-A third check uses only a C++17 compiler and integer arithmetic. Its branch-and-bound search exhausted 128,902,838 nodes at threshold 21,351. It bounds the remaining cost at each node by solving a linear assignment problem on the unfilled cells and discarding options whose reduced costs exceed the available deficit. The search recomputes the original gcd score at every feasible leaf.
+A third check uses only a C++17 compiler and integer arithmetic. Its branch-and-bound search exhausted 128,902,838 nodes at threshold 21,351 and found an attaining grid at threshold 21,350 after 19,607,356 nodes. It bounds the remaining cost at each node by solving a linear assignment problem on the unfilled cells and discarding options whose reduced costs exceed the available deficit. The search recomputes the original gcd score at every feasible leaf.
 
 ```sh
 c++ -O3 -std=c++17 independent/exact_search.cpp -o exact-search

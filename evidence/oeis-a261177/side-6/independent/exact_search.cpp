@@ -110,11 +110,17 @@ int main(int argc,char**argv){
  vector<int> wr(W+1,W+N+1),rr(R,R+N);sort(wr.begin(),wr.end());sort(rr.begin(),rr.end());
  int beta[128]{},maxr=0;for(int i=0;i<N;i++){maxr+=wr[i]*rr[i];
   if(i&&rr[i]!=rr[i-1])beta[rr[i]]=beta[rr[i-1]]+(rr[i]-rr[i-1])*((wr[i]+wr[i-1])/2);}
+ int anchor=0;
+ for(int i=N;i>=1&&!anchor;i--){bool singleton=true;
+  for(int j=1;j<=N&&singleton;j++)if(i!=j){bool identical=true;
+   for(int a=1;a<=N;a++)if(a!=i&&a!=j&&gcd(i,a)!=gcd(j,a))identical=false;
+   if(identical)singleton=false;}
+  if(singleton)anchor=i;}
  int baseline=0;for(int d=1;d<=N/2;d++)baseline+=2*phi[d]*((n-1)*(N/d)%2);
  totalBudget=maxr-baseline-4*goal;
  for(int i=1;i<=N;i++){int alpha=-INF;for(int p=0;p<N;p++)alpha=max(alpha,W[i]*R[p]-beta[R[p]]);
   for(int p=0;p<N;p++){pen[i][p]=alpha+beta[R[p]]-W[i]*R[p];
-   if(pen[i][p]<=totalBudget && (i!=N || (0<=X[p]&&X[p]<=Y[p])))init[i]|=bit(p);}
+   if(pen[i][p]<=totalBudget && (i!=anchor || (0<=X[p]&&X[p]<=Y[p])))init[i]|=bit(p);}
   loc[i]=-1;
   for(int j=i-1;j>=1;j--){bool same=true;
    for(int a=1;a<=N;a++)if(a!=i&&a!=j&&gcd(i,a)!=gcd(j,a))same=false;
