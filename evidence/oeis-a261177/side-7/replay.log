@@ -1,0 +1,14 @@
+Complete prefix tree with 181 leaves.
+All group maxima and retained arrangements reproduced by full enumeration.
+Actual score 57192 group loss 34 remaining moment loss 36 anchor [2, 14, 0, 48]
+Verified 20 of 181 models.
+Verified 40 of 181 models.
+Verified 60 of 181 models.
+Verified 80 of 181 models.
+Verified 100 of 181 models.
+Verified 120 of 181 models.
+Verified 140 of 181 models.
+Verified 160 of 181 models.
+Verified 180 of 181 models.
+Verified 181 of 181 models.
+All integer models exclude a board scoring 57,193 or more.
